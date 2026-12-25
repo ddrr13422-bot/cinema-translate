@@ -4,7 +4,7 @@
 set -e
 echo "=== Cinema Translate: installing on your phone ==="
 pkg update -y
-pkg install -y curl git unzip proot-distro
+pkg install -y curl git unzip proot-distro termux-api
 
 cd ~
 echo "Downloading Cinema Translate files from GitHub..."
@@ -46,6 +46,7 @@ EOS
 cat > ~/cinema <<'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
 echo "Cinema Translate running at http://127.0.0.1:8000  (Ctrl+C to stop)"
+termux-wake-lock 2>/dev/null || true
 exec proot-distro login ubuntu -- bash /data/data/com.termux/files/home/run-server.sh
 EOF
 chmod +x ~/cinema
