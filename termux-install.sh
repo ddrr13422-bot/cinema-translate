@@ -1,18 +1,17 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Cinema Translate - Termux installer (runs the whole site ON your phone)
-# Fixed for proot-distro v5: use  proot-distro login ubuntu -- <command>
+# Safe to re-run any time: refreshes the app code, keeps your data.
 set -e
 echo "=== Cinema Translate: installing on your phone ==="
 pkg update -y
 pkg install -y curl git unzip proot-distro
 
 cd ~
-if [ ! -d cinema-translate-main ]; then
-  echo "Downloading Cinema Translate files from GitHub..."
-  curl -L -o cinema.zip https://github.com/ddrr13422-bot/cinema-translate/archive/refs/heads/main.zip
-  unzip -o cinema.zip
-  rm -f cinema.zip
-fi
+echo "Downloading Cinema Translate files from GitHub..."
+curl -L -o cinema.zip https://github.com/ddrr13422-bot/cinema-translate/archive/refs/heads/main.zip
+unzip -o cinema.zip
+rm -f cinema.zip
+mkdir -p ~/cinema-translate-main/data/uploads ~/cinema-translate-main/data/renders
 
 # Install Ubuntu only if it is not there yet (works on proot-distro v4 and v5)
 if ! proot-distro login ubuntu -- true >/dev/null 2>&1; then
@@ -35,11 +34,19 @@ EOS
 echo "Installing Python + ffmpeg + transcription inside Ubuntu (this takes a few minutes)..."
 proot-distro login ubuntu -- bash /data/data/com.termux/files/home/ubuntu-setup.sh
 
+# Server runner inside Ubuntu (proven pattern: run a script file)
+cat > ~/run-server.sh <<'EOS'
+#!/bin/bash
+cd /data/data/com.termux/files/home/cinema-translate-main || exit 9
+mkdir -p data/uploads data/renders
+WHISPER_MODEL=tiny python3 server.py
+EOS
+
+# Termux-side launcher
 cat > ~/cinema <<'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
-cd ~/cinema-translate-main
 echo "Cinema Translate running at http://127.0.0.1:8000  (Ctrl+C to stop)"
-exec proot-distro login ubuntu --work-dir /data/data/com.termux/files/home/cinema-translate-main --env WHISPER_MODEL=tiny -- python3 server.py
+exec proot-distro login ubuntu -- bash /data/data/com.termux/files/home/run-server.sh
 EOF
 chmod +x ~/cinema
 echo ""
