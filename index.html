@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinema Translate | سينما الترجمة — ترجمة الأفلام والفيديو بالذكاء الاصطناعي</title>
+<meta name="description" content="سينما الترجمة: ارفع فيديو أو ملف ترجمة، هيتفرّغ بـ Whisper ويتترجم لأكتر من 40 لغة مع محرر احترافي وتصدير بجميع الصيغ.">
+<meta name="theme-color" content="#080B14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سينما الترجمة | Cinema Translate">
+<meta property="og:description" content="Break Language Barriers. Experience Every Story. — ترجمة سينمائية بالذكاء الاصطناعي">
+<meta property="og:site_name" content="Cinema Translate">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238B5CF6'/><stop offset='1' stop-color='%2306B6D4'/></linearGradient></defs><rect width='24' height='24' rx='6' fill='url(%23g)'/><circle cx='12' cy='12' r='7.5' fill='none' stroke='white' stroke-width='1.7'/><path d='M4.5 12h15M12 4.5c2.3 2.1 3.4 4.6 3.4 7.5s-1.1 5.4-3.4 7.5c-2.3-2.1-3.4-4.6-3.4-7.5S9.7 6.6 12 4.5Z' fill='none' stroke='white' stroke-width='1.4'/></svg>">
+<link rel="stylesheet" href="styles.css?v=33">
+</head>
+<body>
+
+<!-- ============ GLOBAL NAV ============ -->
+<header class="nav">
+  <a class="brand" href="#" data-nav-home>
+    <span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.8"/></svg></span>
+    <span><span data-i18n="brand">سينما الترجمة</span><small>CINEMA TRANSLATE</small></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#features" data-nav="home" data-i18n="nav_features">المميزات</a>
+    <a href="#how" data-nav="home" data-i18n="nav_how">كيف يعمل؟</a>
+    <a href="#languages" data-nav="home" data-i18n="nav_langs">اللغات</a>
+    <a href="#pricing" data-nav="home" data-i18n="nav_pricing">الأسعار</a>
+    <a href="#faq" data-nav="home" data-i18n="nav_faq">الأسئلة الشائعة</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="btnTheme" title="Theme">☀️</button>
+    <button class="icon-btn wide" id="btnLang" title="Language">EN</button>
+    <span id="authButtons">
+      <button class="btn btn-ghost btn-sm" id="btnSignin" data-i18n="signin">تسجيل الدخول</button>
+      <button class="btn btn-primary btn-sm" id="btnRegister" data-i18n="register">إنشاء حساب</button>
+    </span>
+    <span id="userChip" class="hidden">
+      <span class="avatar" id="userAvatar">؟</span>
+      <span class="user-email" id="userEmailNav"></span>
+      <button class="btn btn-primary btn-sm" id="btnNavDashboard" data-i18n="dashboard">لوحة التحكم</button>
+      <button class="btn btn-ghost btn-sm" id="btnLogoutNav" data-i18n="logout">خروج</button>
+    </span>
+  </div>
+</header>
+
+<!-- ============ HOME VIEW ============ -->
+<main id="viewHome" data-view="home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="badge">🎬 <span data-i18n="hero_badge">ترجمة سينمائية بالذكاء الاصطناعي · أكثر من 40 لغة</span></div>
+      <h1><span data-i18n="hero_t1">نكسر حواجز اللغة…</span><br><span class="grad" data-i18n="hero_t2">ونعيش كل قصة</span></h1>
+      <p data-i18n="hero_sub">ترجم الأفلام والمسلسلات وملفات الترجمة بأدوات ذكاء اصطناعي متقدمة لترجمة سينمائية بجودة احترافية.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" id="btnStart">🚀 <span data-i18n="cta_start">ابدأ الترجمة</span></button>
+        <button class="btn btn-ghost" id="btnDemo">▶ <span data-i18n="cta_demo">جرّب العرض التجريبي</span></button>
+      </div>
+      <div class="dropzone mini" id="heroDrop">
+        <div class="dz-icon">⬆</div>
+        <div>
+          <b data-i18n="hero_drop_t">اسحب ملف الترجمة هنا أو دوس للاختيار</b>
+          <small data-i18n="hero_drop_s">SRT · VTT · ASS · SSA · TXT — حجم الملف التجريبي آمن للتجربة الفورية</small>
+        </div>
+        <input type="file" id="heroFileInput" accept=".srt,.vtt,.ass,.ssa,.txt" hidden>
+      </div>
+      <div class="hero-stats">
+        <span>🌍 +40 <span data-i18n="stat_lang">لغة</span></span>
+        <span>⚡ <span data-i18n="stat_fast">ترجمة فورية حقيقية</span></span>
+        <span>🎥 <span data-i18n="stat_editor">محرر ترجمة احترافي</span></span>
+        <span>⬇ SRT · VTT · ASS · TTML · ZIP · DOCX</span>
+      </div>
+    </div>
+    <div class="filmstrip"></div>
+  </section>
+
+  <!-- Interactive demo -->
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="demo_title">جرّب الترجمة <span class="grad-text">بنفسك</span></h2>
+      <p class="sec-sub" data-i18n="demo_sub">دي جملة حقيقية من فيلم وثائقي — اختار لغة الهدف ودوس ترجمة وشوف النتيجة فورًا (ترجمة حقيقية عبر السيرفر، مش عرض تجريبي وهمي).</p>
+      <div class="demo-card">
+        <div class="demo-side">
+          <label data-i18n="demo_before">قبل — النص الأصلي</label>
+          <p class="demo-orig" lang="en" dir="ltr">Every heartbeat tells a story. Veterinarians don't just save animals — they protect humanity.</p>
+        </div>
+        <div class="demo-arrow">➜</div>
+        <div class="demo-side">
+          <label data-i18n="demo_after">بعد — الترجمة</label>
+          <p class="demo-out" id="demoOutput">…</p>
+        </div>
+      </div>
+      <div class="demo-controls">
+        <select id="demoTgt"></select>
+        <button class="btn btn-primary" id="btnDemoTranslate">⚡ <span data-i18n="demo_btn">ترجم الجملة</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section alt" id="features">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="feat_title">مميزات <span class="grad-text">المنصة</span></h2>
+      <p class="sec-sub" data-i18n="feat_sub">كل ما يحتاجه مترجم الأفلام والمسلسلات المحترف في مكان واحد.</p>
+      <div class="grid3">
+        <div class="card"><div class="card-ic">🧠</div><h3 data-i18n="f1t">ترجمة سياقية ذكية</h3><p data-i18n="f1d">ترجمة تراعي سياق الحوار والشخصيات والمصطلحات بين الحلقات، مع قاموس مصطلحات خاص بكل مشروع.</p></div>
+        <div class="card"><div class="card-ic">🎬</div><h3 data-i18n="f2t">محرر ترجمة احترافي</h3><p data-i18n="f2d">محرر كامل داخل المتصفح: خط زمني، معاينة حية على الفيديو، مزامنة، دمج وتقسيم وحفظ تلقائي.</p></div>
+        <div class="card"><div class="card-ic">⚡</div><h3 data-i18n="f3t">مزامنة فورية</h3><p data-i18n="f3d">إزاحة التوقيتات، إصلاح التداخلات، وتحويل معدلات الإطارات (23.976 حتى 60fps) بضغطة واحدة.</p></div>
+        <div class="card"><div class="card-ic">🎙</div><h3 data-i18n="f4t">تفريغ صوتي Whisper</h3><p data-i18n="f4d">للفيديوهات بدون ملف ترجمة: تفريغ الكلام إلى SRT تلقائيًا بمحرك Whisper (متاح في وضع التطوير المحلي).</p></div>
+        <div class="card"><div class="card-ic">✅</div><h3 data-i18n="f5t">مراقبة جودة تلقائية</h3><p data-i18n="f5d">فحص طول السطر وسرعة القراءة والمدة والتداخلات والأجزاء غير المترجمة، مع إصلاح تلقائي بضغطة واحدة.</p></div>
+        <div class="card"><div class="card-ic">🌍</div><h3 data-i18n="f6t">عربي احترافي</h3><p data-i18n="f6d">دعم كامل للعربية: فصحى وعاميات مصرية وخليجية وشامية وغيرها، مع إعدادات اتجاه RTL صحيحة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="how_title">كيف <span class="grad-text">يعمل؟</span></h2>
+      <div class="steps">
+        <div class="card step"><img src="assets/aerial.jpg" alt=""><div class="step-body"><div class="step-num">1</div><h3 data-i18n="how1t">ارفع الملف</h3><p data-i18n="how1d">ارفع ملفات الترجمة أو فيديو — SRT وVTT وASS وغيرها، وحلقات كاملة دفعة واحدة.</p></div></div>
+        <div class="card step"><img src="assets/team.jpg" alt=""><div class="step-body"><div class="step-num">2</div><h3 data-i18n="how2t">اختار اللغة وترجم</h3><p data-i18n="how2d">أكثر من 40 لغة مع اكتشاف تلقائي، وقاموس مصطلحات يحافظ على أسماء الشخصيات.</p></div></div>
+        <div class="card step"><img src="assets/eagle.jpg" alt=""><div class="step-body"><div class="step-num">3</div><h3 data-i18n="how3t">حرّر وصدّر</h3><p data-i18n="how3d">راجع الجمل في المحرر الاحترافي، عاينها على الفيديو، وصدّر بأي صيغة تريدها.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Languages -->
+  <section class="section alt" id="languages">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="lang_title">لغات <span class="grad-text">حول العالم</span> 🌍</h2>
+      <p class="sec-sub" data-i18n="lang_sub">من العربية والإنجليزية والفرنسية… إلى اليابانية والسواحيلية والأمهرية.</p>
+      <div class="lang-chips" id="langChips"></div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="price_title">خطط <span class="grad-text">الأسعار</span></h2>
+      <p class="sec-sub" data-i18n="price_sub">ابدأ مجانًا، ورقِّ خطتك وقت ما تحتاج قوة أكبر. الدفع الإلكتروني يُفعّل بعد إضافة مفاتيح Stripe في إعدادات السيرفر.</p>
+      <div class="grid4">
+        <div class="price-card">
+          <h3>Free</h3><div class="price">$0<span>/mo</span></div>
+          <ul><li data-i18n="pf1">دقائق ترجمة شهرية محدودة</li><li data-i18n="pf2">جودة ترجمة أساسية</li><li>SRT + VTT Export</li></ul>
+          <button class="btn btn-dark plan-btn" data-plan="free" data-i18n="plan_start">ابدأ مجانًا</button>
+        </div>
+        <div class="price-card featured">
+          <div class="badge-pop" data-i18n="popular">الأكثر شيوعًا</div>
+          <h3>Pro</h3><div class="price">$9.99<span>/mo</span></div>
+          <ul><li data-i18n="pp1">دقائق ترجمة أكثر</li><li data-i18n="pp2">محرر احترافي كامل</li><li data-i18n="pp3">كل صيغ التصدير + Batch</li><li data-i18n="pp4">Translation Memory</li></ul>
+          <button class="btn btn-primary plan-btn" data-plan="pro" data-i18n="plan_upgrade">رقِّ الآن</button>
+        </div>
+        <div class="price-card">
+          <h3>Premium</h3><div class="price">$19.99<span>/mo</span></div>
+          <ul><li data-i18n="pr1">حدود معالجة أعلى</li><li data-i18n="pr2">نماذج AI مميزة</li><li data-i18n="pr3">حرق الترجمة في الفيديو</li><li data-i18n="pr4">ترجمة مواسم كاملة</li></ul>
+          <button class="btn btn-dark plan-btn" data-plan="premium" data-i18n="plan_upgrade2">رقِّ الآن</button>
+        </div>
+        <div class="price-card">
+          <h3>Business</h3><div class="price">Custom</div>
+          <ul><li data-i18n="pb1">تعاون فريق كامل</li><li data-i18n="pb2">قواميس مخصصة + API</li><li data-i18n="pb3">موارد معالجة مخصصة</li><li data-i18n="pb4">دعم ذو أولوية</li></ul>
+          <button class="btn btn-dark plan-btn" data-plan="business" data-i18n="plan_contact">تواصل معنا</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section alt" id="faq">
+    <div class="wrap narrow">
+      <h2 class="sec-title" data-i18n="faq_title">الأسئلة <span class="grad-text">الشائعة</span></h2>
+      <div class="faq-item"><button class="faq-q" data-i18n="q1">ما الصيغ المدعومة لملفات الترجمة؟</button><div class="faq-a" data-i18n="a1">في هذه النسخة (المرحلة الأولى): SRT وVTT وASS/SSA وTXT — قراءة وتصدير كاملين. صيغ مثل TTML وSTL مدعومة في التصدير، وقارئها الكامل ضمن المرحلة التالية.</div></div>
+      <div class="faq-item"><button class="faq-q" data-i18n="q2">هل يمكنني ترجمة فيديو بدون ملف ترجمة؟</button><div class="faq-a" data-i18n="a2">نعم — محرك Whisper للتفريغ الصوتي متاح في صفحة التفريغ الصوتي (يعمل على الفيلم التجريبي في وضع التطوير، ويُفعّل لملفاتك بربط السيرفر).</div></div>
+      <div class="faq-item"><button class="faq-q" data-i18n="q3">هل الترجمة عربية بجودة حقيقية؟</button><div class="faq-a" data-i18n="a3">الترجمة تتم فعليًا عبر مزودات ترجمة (MyMemory افتراضيًا، مع دعم OpenAI وGemini وDeepL عند إضافة مفاتيحها في السيرفر). جودة العربية العامة ممتازة، والعاميات المتخصصة تحتاج مفاتيح نماذج ذكاء اصطناعي.</div></div>
+      <div class="faq-item"><button class="faq-q" data-i18n="q4">أين تُحفظ ملفاتي ومشاريعي؟</button><div class="faq-a" data-i18n="a4">مشاريعك تُحفظ في قاعدة بيانات حسابك على السيرفر، وملفات الوسائط التي ترفعها تبقى في متصفحك للمعاينة. في وضع الضيف تُحفظ النسخة التجريبية محليًا في متصفحك فقط.</div></div>
+      <div class="faq-item"><button class="faq-q" data-i18n="q5">كيف أفعّل الدفع والنماذج الذكية المدفوعة؟</button><div class="faq-a" data-i18n="a5">أضف المفاتيح في ملف إعدادات السيرفر (.env) — راجع قسم «تهيئة النماذج والدفع» في صفحة الإدارة أو ملف README. بدون مفاتيح تظهر رسالة واضحة بدل أي نتائج وهمية.</div></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="wrap narrow">
+      <h2 class="sec-title" data-i18n="contact_title">تواصل <span class="grad-text">معنا</span></h2>
+      <form id="contactForm" class="card form-card">
+        <div class="form-row">
+          <input type="text" id="ctName" required data-i18n-ph="ct_name_ph" placeholder="الاسم">
+          <input type="email" id="ctEmail" required placeholder="Email">
+        </div>
+        <input type="text" id="ctSubject" data-i18n-ph="ct_subj_ph" placeholder="الموضوع">
+        <textarea id="ctMsg" rows="4" required data-i18n-ph="ct_msg_ph" placeholder="رسالتك…"></textarea>
+        <button class="btn btn-primary" type="submit" data-i18n="ct_send">إرسال الرسالة</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fbrand">🎬 <span data-i18n="brand2">سينما الترجمة</span></div>
+    <div data-i18n="footer_tag">نترجم قصصًا… لتصل إلى كل قلب في العالم</div>
+    <div class="footer-links">
+      <a href="#" data-info="privacy" data-i18n="f_privacy">الخصوصية</a>
+      <a href="#" data-info="terms" data-i18n="f_terms">الشروط</a>
+      <a href="#" data-info="help" data-i18n="f_help">المساعدة</a>
+      <a href="#" data-info="api" data-i18n="f_api">وثائق API</a>
+    </div>
+    <div>© 2026 Cinema Translate</div>
+  </footer>
+</main>
+
+<!-- ============ AUTH VIEW ============ -->
+<main id="viewAuth" data-view="auth" class="hidden">
+  <section class="auth-wrap">
+    <div class="auth-card">
+      <button class="btn btn-ghost btn-sm back-home" data-nav-home>← <span data-i18n="back_home">العودة للرئيسية</span></button>
+      <h2 class="auth-logo">🎬 <span data-i18n="brand3">سينما الترجمة</span></h2>
+      <div class="tabs small">
+        <button class="tab active" data-auth-tab="login" data-i18n="signin">تسجيل الدخول</button>
+        <button class="tab" data-auth-tab="register" data-i18n="register">إنشاء حساب</button>
+        <button class="tab" data-auth-tab="forgot" data-i18n="forgot">نسيت كلمة المرور</button>
+      </div>
+
+      <form id="formLogin" class="auth-form">
+        <label data-i18n="email">البريد الإلكتروني</label>
+        <input type="email" id="liEmail" required placeholder="you@example.com">
+        <label data-i18n="password">كلمة المرور</label>
+        <input type="password" id="liPass" required>
+        <div class="form-err" id="loginErr"></div>
+        <button class="btn btn-primary full" type="submit" data-i18n="signin2">دخول</button>
+      </form>
+
+      <form id="formRegister" class="auth-form hidden">
+        <label data-i18n="name">الاسم</label>
+        <input type="text" id="rgName" required>
+        <label data-i18n="email">البريد الإلكتروني</label>
+        <input type="email" id="rgEmail" required placeholder="you@example.com">
+        <label data-i18n="password">كلمة المرور</label>
+        <input type="password" id="rgPass" required minlength="6">
+        <div class="form-err" id="regErr"></div>
+        <button class="btn btn-primary full" type="submit" data-i18n="register2">إنشاء الحساب</button>
+        <p class="hint" data-i18n="reg_hint">ملحوظة: أول حساب يُنشاء على السيرفر يصبح مدير النظام تلقائيًا.</p>
+      </form>
+
+      <div id="formForgot" class="auth-form hidden">
+        <form id="forgotStep1">
+          <label data-i18n="email">البريد الإلكتروني</label>
+          <input type="email" id="fgEmail" required placeholder="you@example.com">
+          <button class="btn btn-primary full" type="submit" data-i18n="send_code">إرسال كود الاستعادة</button>
+        </form>
+        <form id="forgotStep2" class="hidden">
+          <p class="hint" id="forgotHint"></p>
+          <label data-i18n="code">كود الاستعادة</label>
+          <input type="text" id="fgCode" required inputmode="numeric">
+          <label data-i18n="new_password">كلمة المرور الجديدة</label>
+          <input type="password" id="fgPass" required minlength="6">
+          <div class="form-err" id="forgotErr"></div>
+          <button class="btn btn-primary full" type="submit" data-i18n="reset_password">تعيين كلمة المرور الجديدة</button>
+        </form>
+      </div>
+
+      <button class="btn btn-dark full" id="btnGuestAuth" style="margin-top:16px" data-i18n="guest">المتابعة كضيف (وضع تجريبي)</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ APP VIEW ============ -->
+<main id="viewApp" data-view="app" class="hidden">
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <span class="logo sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <span class="side-label"><span data-i18n="brand4">سينما الترجمة</span></span>
+      </div>
+      <nav class="side-nav">
+        <button class="side-btn active" data-page="dashboard"><span class="side-ic">🏠</span> <span class="side-label" data-i18n="m_dashboard">لوحة التحكم</span></button>
+        <button class="side-btn" data-page="translator"><span class="side-ic">⚡</span> <span class="side-label" data-i18n="m_new">ترجمة جديدة</span></button>
+        <button class="side-btn" data-page="editor"><span class="side-ic">🎬</span> <span class="side-label" data-i18n="m_editor">محرر الترجمة</span></button>
+        <button class="side-btn" data-page="transcription"><span class="side-ic">🎙</span> <span class="side-label" data-i18n="m_transcribe">تفريغ صوتي</span></button>
+        <button class="side-btn" data-page="settings"><span class="side-ic">⚙️</span> <span class="side-label" data-i18n="m_settings">الإعدادات</span></button>
+        <button class="side-btn hidden" data-page="admin" id="sideAdminBtn"><span class="side-ic">🛡</span> <span class="side-label" data-i18n="m_admin">الإدارة</span></button>
+        <button class="side-btn" id="btnSideHome"><span class="side-ic">🌐</span> <span class="side-label" data-i18n="m_site">الموقع</span></button>
+      </nav>
+      <div class="side-foot">
+        <div class="side-user"><span class="avatar" id="sideAvatar">؟</span><span class="side-label" id="sideUserEmail">Guest</span></div>
+        <button class="side-btn" id="btnLogoutSide"><span class="side-ic">🚪</span> <span class="side-label" data-i18n="logout2">تسجيل الخروج</span></button>
+      </div>
+      <button class="collapse-btn" id="btnCollapse" title="Collapse">⇄</button>
+    </aside>
+
+    <div class="app-main">
+      <!-- DASHBOARD -->
+      <section class="app-page active" data-page-panel="dashboard">
+        <h2 class="page-title" id="dashWelcome" data-i18n="dash_welcome">أهلاً بك 👋</h2>
+        <p class="page-sub" data-i18n="dash_sub">مشاريعك وأعمال الترجمة الأخيرة في مكان واحد — كل الأرقام هنا محسوبة من بياناتك الحقيقية.</p>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num" id="statProjects">0</div><label data-i18n="st_projects">المشاريع</label></div>
+          <div class="stat-card"><div class="stat-num" id="statCues">0</div><label data-i18n="st_cues">الجمل المترجمة</label></div>
+          <div class="stat-card"><div class="stat-num" id="statMinutes">0</div><label data-i18n="st_minutes">دقائق مترجمة</label></div>
+          <div class="stat-card"><div class="stat-num" id="statStorage">0</div><label data-i18n="st_storage">حجم المشاريع</label></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 data-i18n="active_jobs">المهام الجارية</h3>
+            <button class="btn btn-primary btn-sm" id="btnNewTrans">⚡ <span data-i18n="new_trans">ترجمة جديدة</span></button></div>
+          <p class="hint" id="activeJobText" data-i18n="no_jobs">لا توجد مهام جارية الآن.</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 data-i18n="recent_projects">المشاريع الأخيرة</h3>
+            <button class="btn btn-dark btn-sm" id="btnRefreshProjects" data-i18n="refresh">تحديث</button></div>
+          <p class="hint" id="projListNote"></p>
+          <div id="projList" class="proj-list"></div>
+        </div>
+      </section>
+
+      <!-- TRANSLATOR -->
+      <section class="app-page" data-page-panel="translator">
+        <h2 class="page-title" data-i18n="tr_title">ترجمة جديدة ⚡</h2>
+        <p class="page-sub" data-i18n="tr_sub">ارفع ملفات الترجمة (عدة حلقات معًا ممكن)، اختار اللغات والأسلوب، وابدأ الترجمة السياقية دفعة واحدة.</p>
+        <div class="card">
+          <div class="form-grid">
+            <div><label data-i18n="p_name">اسم المشروع</label><input type="text" id="pName" value="مشروعي الجديد"></div>
+            <div><label data-i18n="from_lang">من لغة</label><select id="pSource"></select></div>
+            <div><label data-i18n="to_lang">إلى لغة</label><select id="pTarget"></select></div>
+            <div id="arabicVariantWrap">
+              <label data-i18n="ar_variant">أسلوب العربية</label>
+              <select id="pArabicVariant">
+                <option value="msa">العربية الفصحى (MSA)</option>
+                <option value="egyptian">عامية مصرية</option>
+                <option value="gulf">عامية خليجية</option>
+                <option value="levantine">عامية شامية</option>
+                <option value="iraqi">عامية عراقية</option>
+                <option value="maghrebi">مغاربية (مغرب/جزائر/تونس)</option>
+                <option value="saudi">سعودية</option>
+              </select>
+            </div>
+            <div><label data-i18n="preset">أسلوب الترجمة</label>
+              <select id="pPreset">
+                <option value="cinematic">Professional Cinematic Arabic</option>
+                <option value="msa">Modern Standard Arabic</option>
+                <option value="conversational">Natural Conversational Arabic</option>
+                <option value="formal">Formal Arabic</option>
+                <option value="simplified">Simplified Arabic</option>
+                <option value="documentary">Documentary Arabic</option>
+                <option value="anime">Anime Translation</option>
+                <option value="family">Family-Friendly Translation</option>
+              </select>
+            </div>
+          </div>
+          <p class="hint" data-i18n="preset_hint">ملحوظة: الأساليب والعاميات الدقيقة تُطبّق كاملة مع نماذج ذكاء اصطناعي (GPT/Gemini) عند إضافة مفاتيحها للسيرفر؛ بدونها تُستخدم الترجمة القياسية مع حفظ الإعداد في المشروع.</p>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="glossary">قاموس المصطلحات 📖</h3>
+          <p class="hint" data-i18n="glossary_hint">أسماء شخصيات ومصطلحات ثابتة — ستُحترم في كل الحلقات (مثل: اسم شخصية ← مقابله العربي).</p>
+          <div class="form-row">
+            <input type="text" id="glSrc" data-i18n-ph="gl_src_ph" placeholder="المصطلح الأصلي">
+            <input type="text" id="glTgt" data-i18n-ph="gl_tgt_ph" placeholder="الترجمة المعتمدة">
+            <button class="btn btn-dark btn-sm" id="btnAddGloss" data-i18n="gl_add">＋ إضافة</button>
+          </div>
+          <div id="glossList" class="gloss-list"></div>
+        </div>
+
+        <div class="card">
+          <label class="dropzone" id="dropZone2" for="filesInput">
+            <div class="big">⬆</label>
+            <h3 data-i18n="drop_t">اسحب ملفات الترجمة هنا أو دوس للاختيار</h3>
+            <p data-i18n="drop_s">SRT · VTT · ASS · SSA · TXT — تقدر ترفع عدة حلقات معًا</p>
+            <input type="file" id="filesInput" accept=".srt,.vtt,.ass,.ssa,.txt" multiple hidden>
+          </div>
+          <div class="actions center">
+            <button class="btn btn-ghost btn-sm" id="btnSampleSrt2">🎞 <span data-i18n="sample_btn">حمّل الملف التجريبي (وثائقي)</span></button>
+          </div>
+          <div id="epList" class="ep-list"></div>
+          <div class="toggle-row">
+            <input type="checkbox" id="chkAutoTranslate" checked style="width:18px;height:18px;accent-color:var(--accent)">
+            <label for="chkAutoTranslate" data-i18n="auto_tr">ترجم تلقائيًا بعد إنشاء المشروع</label>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnCreateProject">🚀 <span data-i18n="create_project">إنشاء المشروع وبدء الترجمة</span></button>
+            <button class="btn btn-dark hidden" id="btnCancelJob" data-i18n="cancel_job">⏹ إيقاف</button>
+            <button class="btn btn-dark hidden" id="btnResumeJob" data-i18n="resume_job">▶ استكمال الترجمة</button>
+          </div>
+          <div class="progress-wrap hidden" id="transProgressWrap"><div class="progress-bar" id="transProgressBar"></div></div>
+          <div class="status-line" id="transProgressText"></div>
+          <p class="hint" data-i18n="formats_note">حدود الإصدار الأول: تحويل صيغ مثل STL وTTML كمصدر واستخراج الترجمات المدمجة من الفيديو ضمن مراحل لاحقة — الصيغ غير المدعومة كمصدر ستظهر لك رسالة واضحة عند رفعها.</p>
+        </div>
+      </section>
+
+      <!-- EDITOR -->
+      <section class="app-page" data-page-panel="editor">
+        <div class="editor-topbar">
+          <button class="btn btn-dark btn-sm" id="btnBackDash">← <span data-i18n="back_dash">المشاريع</span></button>
+          <input type="text" id="edProjectName" class="proj-name-input">
+          <select id="epSelect" class="ep-select hidden" title="الحلقة / الفيديو الحالي"></select>
+          <span class="save-status" id="saveStatus"></span>
+          <button class="btn btn-dark btn-sm" id="btnUndo" title="Ctrl+Z">↩</button>
+          <button class="btn btn-dark btn-sm" id="btnRedo" title="Ctrl+Y">↪</button>
+          <button class="btn btn-dark btn-sm" id="btnSaveProject" data-i18n="save">حفظ</button>
+          <button class="btn btn-dark btn-sm" id="btnSaveVersion" data-i18n="save_version">حفظ نسخة</button>
+          <select id="expFormat">
+            <option value="srt">SRT</option><option value="vtt">VTT</option><option value="ass">ASS</option>
+            <option value="ssa">SSA</option><option value="txt">TXT</option><option value="ttml">TTML</option>
+            <option value="json">JSON</option><option value="csv">CSV</option><option value="docx">DOCX</option>
+          </select>
+          <select id="expMode">
+            <option value="translated" data-i18n="exp_translated">المترجمة فقط</option>
+            <option value="original" data-i18n="exp_original">الأصلية فقط</option>
+            <option value="bilingual" data-i18n="exp_bilingual">ثنائية اللغة</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="btnExport">⬇ <span data-i18n="export">تصدير</span></button>
+          <button class="btn btn-dark btn-sm" id="btnExportZip" data-i18n="export_zip">⬇ ZIP لكل الحلقات</button>
+          <button class="btn btn-gradient btn-sm" id="btnRenderVideo">🎬 <span data-i18n="render_btn">تنزيل بالترجمة</span></button>
+          <button class="btn btn-dark btn-sm" id="btnDownloadVideo" data-i18n="download_video_btn">⬇ الفيديو الأصلي (بدون ترجمة)</button>
+        </div>
+
+        <div class="card player-card">
+              <div class="video-frame">
+                <video id="player" controls playsinline preload="metadata" poster="assets/aerial.jpg"></video>
+                <audio id="playerAudio" controls playsinline preload="metadata" class="hidden" style="width:100%"></audio>
+                <div class="video-sub" id="videoSub"></div>
+              </div>
+              <div class="transport">
+                <label class="btn btn-dark btn-sm" for="videoFileInputEd" id="btnUploadVideoEd">⬆ <span data-i18n="upload_video">فيديو</span></label>
+                <input type="file" id="videoFileInputEd" accept="video/*" hidden>
+                <button class="btn btn-dark btn-sm" id="btnSampleFilmEd">🎞 <span data-i18n="sample_film">فيلم تجريبي</span></button>
+                <span class="t-sep"></span>
+                <button class="btn btn-dark btn-sm" id="btnFrameBack" title="-10 seconds">⏮</button>
+                <button class="btn btn-primary btn-sm" id="btnPlayPause">▶</button>
+                <button class="btn btn-dark btn-sm" id="btnFrameFwd" title="+10 seconds">⏭</button>
+                <select id="speedSelect">
+                  <option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+                  <option value="1" selected>1×</option><option value="1.25">1.25×</option>
+                  <option value="1.5">1.5×</option><option value="2">2×</option>
+                </select>
+                <button class="btn btn-dark btn-sm" id="btnFullscreen">⛶</button>
+                <span class="t-sep"></span>
+                <label class="radio-lbl"><input type="radio" name="previewMode" value="translated" checked> <span data-i18n="pv_translated">المترجمة</span></label>
+                <label class="radio-lbl"><input type="radio" name="previewMode" value="original"> <span data-i18n="pv_original">الأصلية</span></label>
+                <label class="radio-lbl"><input type="radio" name="previewMode" value="bilingual"> <span data-i18n="pv_bilingual">ثنائية</span></label>
+              </div>
+              <div class="timeline-block">
+                <div class="timeline-head">
+                  <span data-i18n="timeline">الخط الزمني</span>
+                  <span class="hint" data-i18n="tl_hint">دوس على أي جملة للانتقال إليها</span>
+                  <input type="range" id="tlZoom" min="100" max="500" value="100" style="width:130px">
+                </div>
+                <div class="timeline-scroll" id="timelineScroll">
+                  <div class="timeline-inner" id="timelineInner">
+                    <div class="timeline-track" id="timelineBlocks"></div>
+                    <div class="playhead" id="playheadLine"></div>
+                  </div>
+                </div>
+                <canvas id="waveCanvas" height="64" class="wave-canvas hidden"></canvas>
+                <p class="hint" id="waveNote"></p>
+              </div>
+            </div>
+
+        <div class="editor-grid">
+          <!-- LEFT: cues -->
+          <aside class="card ed-col">
+            <div class="col-head">
+              <h3 data-i18n="cues_list">الجمل</h3>
+              <span class="hint" id="cueCountInfo"></span>
+            </div>
+            <input type="search" id="cueSearch" data-i18n-ph="search_ph" placeholder="بحث في الجمل…">
+            <div class="find-replace">
+              <input type="text" id="findText" data-i18n-ph="find_ph" placeholder="بحث واستبدال: النص">
+              <input type="text" id="replaceText" data-i18n-ph="replace_ph" placeholder="الاستبدال">
+              <button class="btn btn-dark btn-sm" id="btnFindReplace" data-i18n="replace_all">استبدال الكل</button>
+            </div>
+            <div class="cue-list-ed" id="cueListEd"></div>
+          </aside>
+
+          <!-- CENTER: player + editor form -->
+          <div class="ed-center">
+            <div class="card" id="cueEditorCard">
+              <div class="col-head"><h3><span data-i18n="edit_cue">تحرير الجملة</span> <span id="cueNumBadge" class="badge-num"></span></h3>
+                <span class="hint" id="cpsInfo"></span></div>
+              <div class="cue-times">
+                <div><label data-i18n="only_start">البداية</label><input type="text" id="cueStart" dir="ltr"></div>
+                <div><label data-i18n="only_end">النهاية</label><input type="text" id="cueEnd" dir="ltr"></div>
+                <div><label data-i18n="only_dur">المدة</label><input type="text" id="cueDur" dir="ltr" readonly></div>
+                <div class="time-btns">
+                  <button class="btn btn-dark btn-sm" id="btnStartPlayhead" data-i18n="snap_start">البداية = المشغّل</button>
+                  <button class="btn btn-dark btn-sm" id="btnEndPlayhead" data-i18n="snap_end">النهاية = المشغّل</button>
+                  <button class="btn btn-dark btn-sm" id="btnShiftMinus" data-i18n="shift_m">−0.1ث</button>
+                  <button class="btn btn-dark btn-sm" id="btnShiftPlus" data-i18n="shift_p">+0.1ث</button>
+                </div>
+              </div>
+              <div class="io-grid">
+                <div class="io-box"><label data-i18n="orig_text">النص الأصلي</label><textarea id="origText" rows="3"></textarea></div>
+                <div class="io-box"><label data-i18n="trans_text">الترجمة</label><textarea id="transText" rows="3"></textarea></div>
+              </div>
+              <div id="cueWarnings" class="cue-warnings"></div>
+              <div class="actions">
+                <button class="btn btn-dark btn-sm" id="btnInsAfter" data-i18n="ins_after">＋ جملة بعدها</button>
+                <button class="btn btn-dark btn-sm" id="btnDupCue" data-i18n="duplicate">تكرار</button>
+                <button class="btn btn-dark btn-sm" id="btnSplitCue" data-i18n="split_cue">تقسيم عند المشغّل</button>
+                <button class="btn btn-dark btn-sm" id="btnMergePrev" data-i18n="merge_prev">دمج مع السابقة</button>
+                <button class="btn btn-dark btn-sm danger" id="btnDelCue" data-i18n="delete_cue">حذف</button>
+              </div>
+              <div class="sync-row">
+                <b data-i18n="sync_tools">أدوات المزامنة:</b>
+                <button class="btn btn-dark btn-sm" id="btnShiftAllMinus" data-i18n="shift_all_m">كل الجمل −0.5ث</button>
+                <button class="btn btn-dark btn-sm" id="btnShiftAllPlus" data-i18n="shift_all_p">كل الجمل +0.5ث</button>
+                <button class="btn btn-dark btn-sm" id="btnFixOverlaps" data-i18n="fix_overlap">إصلاح التداخل</button>
+                <select id="fpsSelect">
+                  <option value="23.976">23.976</option><option value="24" selected>24</option><option value="25">25</option>
+                  <option value="29.97">29.97</option><option value="30">30</option><option value="50">50</option>
+                  <option value="59.94">59.94</option><option value="60">60</option>
+                </select>
+                <button class="btn btn-dark btn-sm" id="btnConvertFps" data-i18n="convert_fps">تحويل التوقيتات إلى 24fps</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: assistant + QC -->
+          <aside class="ed-col">
+            <div class="card">
+              <h3>🤖 <span data-i18n="ai_assistant">مساعد الترجمة الذكي</span></h3>
+              <div class="context-box" id="contextBox"></div>
+              <div class="assist-grid">
+                <button class="btn btn-dark btn-sm" data-action="retranslate" data-i18n="a_retranslate">🔄 إعادة ترجمة</button>
+                <button class="btn btn-dark btn-sm" data-action="natural" data-i18n="a_natural">✨ اجعلها طبيعية</button>
+                <button class="btn btn-dark btn-sm" data-action="shorter" data-i18n="a_shorter">✂️ اختصرها</button>
+                <button class="btn btn-dark btn-sm" data-action="emotional" data-i18n="a_emotional">❤️ أكثر عاطفية</button>
+                <button class="btn btn-dark btn-sm" data-action="formal" data-i18n="a_formal">📚 فصحى رسمية</button>
+                <button class="btn btn-dark btn-sm" data-action="egyptian" data-i18n="a_egyptian">🇪🇬 عامية مصرية</button>
+                <button class="btn btn-dark btn-sm" data-action="grammar" data-i18n="a_grammar">✔️ تدقيق لغوي</button>
+                <button class="btn btn-dark btn-sm" data-action="explain" data-i18n="a_explain">💡 اشرح المعنى</button>
+                <button class="btn btn-dark btn-sm" data-action="fix" data-i18n="a_fix">🧹 إصلاح أساسي</button>
+              </div>
+              <div class="assist-result hidden" id="assistResult">
+                <div id="assistText"></div>
+                <div class="actions">
+                  <button class="btn btn-primary btn-sm" id="btnApplyAssist" data-i18n="apply">تطبيق المقترح</button>
+                  <button class="btn btn-dark btn-sm" id="btnDismissAssist" data-i18n="dismiss">تجاهل</button>
+                </div>
+              </div>
+              <p class="hint" data-i18n="assist_hint">الاقتراحات تُعرض للمراجعة ولا تُطبّق تلقائيًا على النصوص المعتمدة. الإجراءات الذكية تحتاج مفتاح OpenAI/Gemini في السيرفر.</p>
+            </div>
+            <div class="card">
+              <div class="col-head"><h3>✅ <span data-i18n="qc_title">مراقبة الجودة</span></h3><span class="qc-score" id="qcScore">—</span></div>
+              <p class="hint" id="guidelinesText"></p>
+              <div id="qcList" class="qc-list"></div>
+              <button class="btn btn-primary btn-sm full" id="btnAutoFix" style="margin-top:10px">🛠 <span data-i18n="auto_fix">إصلاحات تلقائية آمنة</span></button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TRANSCRIPTION -->
+      <section class="app-page" data-page-panel="transcription">
+        <h2 class="page-title" data-i18n="wh_title">التفريغ الصوتي 🎙</h2>
+        <p class="page-sub" data-i18n="wh_sub">حوّل صوت الفيديو إلى ملف ترجمة تلقائيًا بمحرك Whisper — مفيد للفيديوهات التي لا تملك ملف ترجمة.</p>
+        <div class="card">
+          <h3 data-i18n="wh_sample">🎞 تجربة على الفيلم الوثائقي الجاهز</h3>
+          <p class="hint" data-i18n="wh_sample_d">سيتم تفريغ صوت الفيلم التجريبي كاملًا (دقيقتان) ثم تحميل الجمل في المحرر كحلقة جديدة.</p>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnTranscribeSample">🎙 <span data-i18n="wh_start">ابدأ التفريغ الصوتي</span></button>
+            <button class="btn btn-dark hidden" id="btnTranscribeToEditor" data-i18n="wh_open">فتح النتيجة في المحرر</button>
+          </div>
+          <div class="status-line" id="transStatus"></div>
+          <div class="progress-wrap hidden" id="transProgressWrap"><div class="progress-bar" id="transProgressBar"></div></div>
+          <div class="card" style="margin-top:16px;background:rgba(255,255,255,.03)">
+            <h3 data-i18n="wh2_title">📤 فيديو → تفريغ → ترجمة</h3>
+            <p class="hint" data-i18n="wh2_sub">ارفع أي فيديو أو ملف صوتي: هيتفرغ الكلام بـ Whisper ويتترجم تلقائياً للغة اللي تختارها، ويفتح في المحرر مع الفيديو.</p>
+            <label class="dropzone" id="vidDrop" for="vidFileInput">
+              <div class="big">🎬</div>
+              <h3 data-i18n="wh2_drop_t">اسحب فيديو أو تسجيل صوتي هنا أو دوس للاختيار</h3>
+              <p data-i18n="wh2_drop_s">MP4 · MOV · MKV · WebM · MP3 · WAV · M4A · OPUS — حتى 4GB</p>
+            </label>
+            <input type="file" id="vidFileInput" accept="video/*,audio/*,.mp4,.mov,.mkv,.webm,.avi,.m4v,.mp3,.wav,.m4a,.ogg,.flac,.opus,.aac,.3gp,.amr" class="hidden">
+            <div class="url-row">
+              <input type="url" id="vidUrlInput" dir="ltr" data-i18n-ph="vid_url_ph" placeholder="الصق رابط فيديو من يوتيوب أو أي موقع — أو رابط MP4/Drive…">
+              <button class="btn btn-dark" id="btnFetchUrl" type="button"><span data-i18n="vid_url_btn">جلب الرابط</span></button>
+            </div>
+            <div style="margin-top:8px">
+              <button class="btn btn-dark btn-sm" id="btnToggleCookies" type="button">🍪 <span data-i18n="cookies_btn">كوكيز الدخول (اختياري)</span></button>
+            </div>
+            <div id="cookiesBox" class="hidden">
+              <textarea id="vidCookiesInput" dir="ltr" rows="4" data-i18n-ph="cookies_ph" placeholder="الصق كوكيز متصفحك هنا (cookies.txt) — لمواقع بتطلب تسجيل دخول" style="width:100%;margin-top:8px;border-radius:10px;padding:10px"></textarea>
+              <p class="hint" data-i18n="cookies_hint">الكوكيز بتتبعت للسيرفر مرة واحدة للجلب ده بس وبتتمسح بعده تلقائيًا.</p>
+            </div>
+            <div class="status-line" id="vidFileName"></div>
+            <div class="progress-wrap hidden" id="vidUpWrap"><div class="progress-bar" id="vidUpBar"></div></div>
+            <video id="whPreview" controls playsinline class="hidden" style="width:100%;border-radius:14px;margin:12px 0;background:#000"></video>
+            <audio id="whPreviewAudio" controls playsinline preload="metadata" class="hidden" style="width:100%;margin:12px 0"></audio>
+            <div class="form-grid">
+              <div><label data-i18n="wh_from">لغة الصوت في الفيديو</label>
+                <select id="whLang">
+                  <option value="auto" data-i18n="wh_auto">تلقائي (اكتشاف اللغة)</option>
+                  <option value="en">English</option><option value="ar">العربية</option>
+                  <option value="fr">Français</option><option value="es">Español</option>
+                  <option value="de">Deutsch</option><option value="tr">Türkçe</option>
+                  <option value="it">Italiano</option><option value="pt">Português</option>
+                  <option value="ru">Русский</option><option value="ja">日本語</option>
+                  <option value="ko">한국어</option><option value="zh">中文</option><option value="hi">हिन्दी</option>
+                </select></div>
+              <div><label data-i18n="wh_to">الترجمة إلى</label>
+                <select id="whTarget"></select></div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;margin:12px 0;cursor:pointer;font-size:14px"><input type="checkbox" id="whAutoTranslate" checked> <span data-i18n="wh_auto_tr">ترجم تلقائياً بعد التفريغ</span></label>
+            <div class="actions">
+              <button class="btn btn-primary" id="btnUploadTranscribe" disabled>🚀 <span data-i18n="wh_go">ابدأ: فرّغ وترجم</span></button>
+              <button class="btn btn-dark hidden" id="btnVidToEditor" data-i18n="wh_done_open">فتح في المحرر ▶</button>
+            </div>
+            <div class="progress-wrap hidden" id="vidJobWrap"><div class="progress-bar" id="vidJobBar"></div></div>
+            <div class="status-line" id="vidStatus"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="app-page" data-page-panel="settings">
+        <h2 class="page-title" data-i18n="set_title">الإعدادات ⚙️</h2>
+        <div class="card">
+          <h3 data-i18n="set_ui">واجهة الموقع</h3>
+          <div class="form-grid">
+            <div><label data-i18n="ui_lang">لغة الواجهة</label>
+              <select id="setLang"><option value="ar">العربية (RTL)</option><option value="en">English (LTR)</option></select></div>
+            <div><label data-i18n="ui_theme">المظهر</label>
+              <select id="setTheme"><option value="dark" data-i18n="th_dark">داكن</option><option value="light" data-i18n="th_light">فاتح</option></select></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="set_style">أسلوب الترجمة على الفيديو</h3>
+          <div class="form-grid">
+            <div><label data-i18n="font_family">الخط</label>
+              <select id="styleFont">
+                <option>Cairo</option><option>Tajawal</option><option>Noto Sans Arabic</option>
+                <option>Almarai</option><option>IBM Plex Sans Arabic</option><option>Arial</option>
+              </select></div>
+            <div><label><span data-i18n="font_size">الحجم</span>: <b id="styleSizeVal">38</b></label>
+              <input type="range" id="styleSize" min="16" max="80" value="38"></div>
+            <div><label data-i18n="font_color">اللون</label><input type="color" id="styleColor" value="#ffffff" class="color-input"></div>
+            <div><label><span data-i18n="bg_opacity">شفافية الخلفية</span>: <b id="styleBgVal">0%</b></label>
+              <input type="range" id="styleBgOpacity" min="0" max="95" value="0"></div>
+            <div><label data-i18n="pos">الموضع</label>
+              <select id="stylePosition"><option value="bottom" data-i18n="pos_bottom">أسفل</option><option value="top" data-i18n="pos_top">أعلى</option></select></div>
+            <div><label><span data-i18n="line_height">تباعد الأسطر</span>: <b id="styleLhVal">1.7</b></label>
+              <input type="range" id="styleLineHeight" min="1.1" max="2.4" step="0.1" value="1.7"></div>
+          </div>
+          <div class="toggle-row"><input type="checkbox" id="styleBold" checked style="width:18px;height:18px;accent-color:var(--accent)"><label for="styleBold" data-i18n="bold">خط عريض</label></div>
+          <div class="actions">
+            <button class="btn btn-dark btn-sm" data-stylepreset="cinematic" data-i18n="sp_cine">سينمائي</button>
+            <button class="btn btn-dark btn-sm" data-stylepreset="minimal" data-i18n="sp_min">بسيط</button>
+            <button class="btn btn-dark btn-sm" data-stylepreset="bold" data-i18n="sp_bold">عريض واضح</button>
+            <button class="btn btn-dark btn-sm" data-stylepreset="soft" data-i18n="sp_soft">ناعم</button>
+          </div>
+          <p class="hint" data-i18n="style_hint">تُطبّق الإعدادات فورًا على معاينة الترجمة في المحرر، وتُستخدم أيضًا في تصدير ASS.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="set_qc">إرشادات الجودة (QC)</h3>
+          <div class="form-grid">
+            <div><label data-i18n="qc_maxlines">أقصى سطرين للجملة</label><input type="number" id="qcMaxLines" min="1" max="4" value="2"></div>
+            <div><label data-i18n="qc_maxchars">أقصى حرف في السطر</label><input type="number" id="qcMaxChars" min="20" max="80" value="42"></div>
+            <div><label data-i18n="qc_cps">سرعة القراءة المستهدفة (حرف/ث)</label><input type="number" id="qcCPS" min="10" max="30" value="17"></div>
+            <div><label data-i18n="qc_mindur">الحد الأدنى للمدة (ث)</label><input type="number" id="qcMinDur" min="0" max="3" step="0.5" value="1"></div>
+            <div><label data-i18n="qc_maxdur">الحد الأقصى للمدة (ث)</label><input type="number" id="qcMaxDur" min="3" max="15" value="7"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btnSaveSettings">💾 <span data-i18n="save_settings">حفظ الإعدادات</span></button>
+      </section>
+
+      <!-- ADMIN -->
+      <section class="app-page" data-page-panel="admin">
+        <h2 class="page-title">🛡 <span data-i18n="admin_title">لوحة الإدارة</span></h2>
+        <p class="page-sub" data-i18n="admin_sub">حالة النظام وإعدادات المزودات — تُقرأ من السيرفر مباشرة (المفاتيح لا تظهر أبدًا في الواجهة).</p>
+        <div class="stats-grid" id="adminStats"></div>
+        <div class="card">
+          <div class="card-head"><h3 data-i18n="providers">مزودات الترجمة والخدمات</h3>
+            <button class="btn btn-dark btn-sm" id="btnRefreshAdmin" data-i18n="refresh2">تحديث الحالة</button></div>
+          <div id="adminProviders"></div>
+          <p class="hint" data-i18n="admin_hint">لتفعيل OpenAI/Gemini/DeepL/Stripe: أضف المفاتيح في ملف `.env` بجانب السيرفر ثم أعد تشغيله — راجع README وملف .env.example.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- INFO MODAL -->
+<div class="modal hidden" id="infoModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="infoTitle"></h3><button class="icon-btn" id="btnCloseInfo">✕</button></div>
+    <div class="modal-body" id="infoBody"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="app.js?v=33"></script>
+</body>
+</html>
